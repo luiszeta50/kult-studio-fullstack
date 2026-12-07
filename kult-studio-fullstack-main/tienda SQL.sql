@@ -1,8 +1,8 @@
 -- ==========================================================
 -- BASE DE DATOS: KULT STUDIO (caso de estudio)
 -- ==========================================================
-CREATE DATABASE IF NOT EXISTS `caso de estudio`;
-USE `caso de estudio`;
+CREATE DATABASE IF NOT EXISTS `casodeestudio`;
+USE `casodeestudio`;
 
 
 -- 1. Crear las tablas independientes (las que no dependen de otras)
