@@ -8,7 +8,7 @@ export default function CarritoYCheckout({ carrito = [], setCarrito }) {
 
   useEffect(() => {
     let activo = true;
-    fetch("http://localhost:8080/api/usuarios")
+    fetch("https://railway.app/usuarios")
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
         if (activo && Array.isArray(data)) {
@@ -51,7 +51,7 @@ export default function CarritoYCheckout({ carrito = [], setCarrito }) {
     };
 
     try {
-      const res = await fetch("http://localhost:8080/api/pedidos", {
+      const res = await fetch("https://railway.app/pedidos", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

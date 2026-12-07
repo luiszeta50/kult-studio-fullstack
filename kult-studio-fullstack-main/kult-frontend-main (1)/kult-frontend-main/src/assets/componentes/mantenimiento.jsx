@@ -16,8 +16,8 @@ export default function Mantenimiento() {
   const cargarDatos = useCallback(async () => {
     try {
       const [resProd, resCat] = await Promise.all([
-        fetch("http://localhost:8080/api/productos"),
-        fetch("http://localhost:8080/api/categorias"),
+        fetch("https://railway.app/productos"),
+        fetch("https://railway.app/categorias"),
       ]);
       if (resProd.ok) setProductos(await resProd.json());
       if (resCat.ok) setCategorias(await resCat.json());
@@ -29,8 +29,8 @@ export default function Mantenimiento() {
   useEffect(() => {
     let activo = true;
     Promise.all([
-      fetch("http://localhost:8080/api/productos"),
-      fetch("http://localhost:8080/api/categorias"),
+      fetch("https://railway.app/productos"),
+      fetch("https://railway.app/categorias"),
     ])
       .then(async ([resProd, resCat]) => {
         if (!activo) return;
@@ -58,8 +58,8 @@ export default function Mantenimiento() {
     };
 
     const url = editandoId
-      ? `http://localhost:8080/api/productos/${editandoId}`
-      : "http://localhost:8080/api/productos";
+      ? `https://railway.app/productos/${editandoId}`
+      : "https://railway.app/productos";
     const metodo = editandoId ? "PUT" : "POST";
 
     try {
@@ -96,7 +96,7 @@ export default function Mantenimiento() {
 
   const handleEliminar = async (id) => {
     try {
-      const res = await fetch(`http://localhost:8080/api/productos/${id}`, {
+      const res = await fetch(`https://railway.app/productos/${id}`, {
         method: "DELETE",
       });
       if (res.ok) {

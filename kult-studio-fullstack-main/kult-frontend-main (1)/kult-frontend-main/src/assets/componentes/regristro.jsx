@@ -7,7 +7,7 @@ export default function Registro() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch("http://localhost:8080/api/usuarios", {
+      const res = await fetch("https://railway.app/usuarios", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(usuario),

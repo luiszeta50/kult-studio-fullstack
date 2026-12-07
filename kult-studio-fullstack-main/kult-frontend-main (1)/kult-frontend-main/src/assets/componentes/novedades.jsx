@@ -8,7 +8,7 @@ export default function Novedades({ onAgregarCarrito, onVerDetalle }) {
   useEffect(() => {
     let activo = true;
 
-    fetch("http://localhost:8080/api/productos")
+    fetch("https://railway.app/productos")
       .then((res) => {
         if (!res.ok) throw new Error("Error al cargar novedades");
         return res.json();
