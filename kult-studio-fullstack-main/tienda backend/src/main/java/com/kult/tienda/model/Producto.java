@@ -20,11 +20,28 @@ public class Producto {
     @Column(name = "precio_base", nullable = false, precision = 10, scale = 2)
     private BigDecimal precioBase;
 
+    @Column(name = "precio", precision = 10, scale = 0)
+    private BigDecimal precio;
+
     @ManyToOne
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
 
+    @Column(name = "id_categoria")
+    private Long idCategoriaExtra;
+
     public Producto() {
+    }
+
+    @PrePersist
+    @PreUpdate
+    public void sincronizarColumnas() {
+        if (this.precioBase != null) {
+            this.precio = this.precioBase;
+        }
+        if (this.categoria != null && this.categoria.getId() != null) {
+            this.idCategoriaExtra = this.categoria.getId();
+        }
     }
 
     public Long getId() {
@@ -57,6 +74,7 @@ public class Producto {
 
     public void setPrecioBase(BigDecimal precioBase) {
         this.precioBase = precioBase;
+        this.precio = precioBase;
     }
 
     public Categoria getCategoria() {
@@ -65,5 +83,9 @@ public class Producto {
 
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+        if (categoria != null) {
+            this.idCategoriaExtra = categoria.getId();
+        }
     }
 }
+
