@@ -6,8 +6,8 @@ export default function Graficas() {
   useEffect(() => {
     let activo = true;
     Promise.all([
-      fetch("https://railway.app/categorias").then((r) => r.json()),
-      fetch("https://railway.app/productos").then((r) => r.json()),
+      fetch("/api/categorias").then((r) => r.json()),
+      fetch("/api/productos").then((r) => r.json()),
     ])
       .then(([cats, prods]) => {
         if (!activo) return;
