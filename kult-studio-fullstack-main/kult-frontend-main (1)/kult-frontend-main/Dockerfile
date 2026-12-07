@@ -7,6 +7,17 @@ RUN npm run build
 
 FROM nginx:alpine
 COPY --from=build /app/dist /usr/share/nginx/html
-RUN printf 'server {\n listen 80;\n location / {\n  root /usr/share/nginx/html;\n  index index.html;\n  try_files $uri $uri/ /index.html;\n }\n location /api/ {\n  proxy_pass /api  proxy_ssl_server_name on;\n }\n}\n' > /etc/nginx/conf.d/default.conf
+RUN echo 'server {' > /etc/nginx/conf.d/default.conf && \
+    echo '  listen 80;' >> /etc/nginx/conf.d/default.conf && \
+    echo '  location / {' >> /etc/nginx/conf.d/default.conf && \
+    echo '    root /usr/share/nginx/html;' >> /etc/nginx/conf.d/default.conf && \
+    echo '    index index.html;' >> /etc/nginx/conf.d/default.conf && \
+    echo '    try_files $uri $uri/ /index.html;' >> /etc/nginx/conf.d/default.conf && \
+    echo '  }' >> /etc/nginx/conf.d/default.conf && \
+    echo '  location /api/ {' >> /etc/nginx/conf.d/default.conf && \
+    echo '    proxy_pass https://railway.app;' >> /etc/nginx/conf.d/default.conf && \
+    echo '    proxy_ssl_server_name on;' >> /etc/nginx/conf.d/default.conf && \
+    echo '  }' >> /etc/nginx/conf.d/default.conf && \
+    echo '}' >> /etc/nginx/conf.d/default.conf
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
