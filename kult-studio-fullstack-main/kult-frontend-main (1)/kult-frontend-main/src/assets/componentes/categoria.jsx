@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "/api/categorias";
+const API_URL = "https://kult-studio-fullstack-production.up.railway.app/api/
+categorias";
 
 export default function Categoria() {
   const [categorias, setCategorias] = useState([]);

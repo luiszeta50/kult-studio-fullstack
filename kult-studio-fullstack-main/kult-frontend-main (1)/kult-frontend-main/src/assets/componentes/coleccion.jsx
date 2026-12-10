@@ -9,8 +9,10 @@ export default function Coleccion({ onAgregarCarrito, onVerDetalle }) {
   useEffect(() => {
     let activo = true;
     Promise.all([
-      fetch("/api/productos").then((r) => r.json()),
-      fetch("/api/categorias").then((r) => r.json()),
+      fetch("https://kult-studio-fullstack-production.up.railway.app/api/
+productos").then((r) => r.json()),
+      fetch("https://kult-studio-fullstack-production.up.railway.app/api/
+categorias").then((r) => r.json()),
     ])
       .then(([prods, cats]) => {
         if (activo) {

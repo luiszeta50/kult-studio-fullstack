@@ -8,7 +8,8 @@ export default function CarritoYCheckout({ carrito = [], setCarrito }) {
 
   useEffect(() => {
     let activo = true;
-    fetch("/api/usuarios")
+    fetch("https://kult-studio-fullstack-production.up.railway.app/api/
+usuarios")
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
         if (activo && Array.isArray(data)) {
@@ -51,7 +52,8 @@ export default function CarritoYCheckout({ carrito = [], setCarrito }) {
     };
 
     try {
-      const res = await fetch("/api/pedidos", {
+      const res = await fetch("https://kult-studio-fullstack-production.up.railway.app/api/
+pedidos", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

@@ -16,8 +16,10 @@ export default function Mantenimiento() {
   const cargarDatos = useCallback(async () => {
     try {
       const [resProd, resCat] = await Promise.all([
-        fetch("/api/productos"),
-        fetch("/api/categorias"),
+        fetch("https://kult-studio-fullstack-production.up.railway.app/api/
+productos"),
+        fetch("https://kult-studio-fullstack-production.up.railway.app/api/
+categorias"),
       ]);
       if (resProd.ok) setProductos(await resProd.json());
       if (resCat.ok) setCategorias(await resCat.json());
@@ -29,8 +31,10 @@ export default function Mantenimiento() {
   useEffect(() => {
     let activo = true;
     Promise.all([
-      fetch("/api/productos"),
-      fetch("/api/categorias"),
+      fetch("https://kult-studio-fullstack-production.up.railway.app/api/
+productos"),
+      fetch("https://kult-studio-fullstack-production.up.railway.app/api/
+categorias"),
     ])
       .then(async ([resProd, resCat]) => {
         if (!activo) return;
@@ -58,8 +62,9 @@ export default function Mantenimiento() {
     };
 
     const url = editandoId
-      ? `/api/productos/${editandoId}`
-      : "/api/productos";
+      ? `https://kult-studio-fullstack-production.up.railway.app/api/productos/${editandoId}`
+      : "https://kult-studio-fullstack-production.up.railway.app/api/
+productos";
     const metodo = editandoId ? "PUT" : "POST";
 
     try {
@@ -96,7 +101,7 @@ export default function Mantenimiento() {
 
   const handleEliminar = async (id) => {
     try {
-      const res = await fetch(`/api/productos/${id}`, {
+      const res = await fetch(`https://kult-studio-fullstack-production.up.railway.app/api/productos/${id}`, {
         method: "DELETE",
       });
       if (res.ok) {
