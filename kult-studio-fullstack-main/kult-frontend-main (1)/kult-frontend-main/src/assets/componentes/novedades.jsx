@@ -8,8 +8,7 @@ export default function Novedades({ onAgregarCarrito, onVerDetalle }) {
   useEffect(() => {
     let activo = true;
 
-    fetch("https://kult-studio-fullstack-production.up.railway.app/api/
-productos")
+    fetch("https://kult-studio-fullstack-production.up.railway.app/api/productos")
       .then((res) => {
         if (!res.ok) throw new Error("Error al cargar novedades");
         return res.json();

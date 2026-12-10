@@ -6,10 +6,8 @@ export default function Graficas() {
   useEffect(() => {
     let activo = true;
     Promise.all([
-      fetch("https://kult-studio-fullstack-production.up.railway.app/api/
-categorias").then((r) => r.json()),
-      fetch("https://kult-studio-fullstack-production.up.railway.app/api/
-productos").then((r) => r.json()),
+      fetch("https://kult-studio-fullstack-production.up.railway.app/api/categorias").then((r) => r.json()),
+      fetch("https://kult-studio-fullstack-production.up.railway.app/api/productos").then((r) => r.json()),
     ])
       .then(([cats, prods]) => {
         if (!activo) return;

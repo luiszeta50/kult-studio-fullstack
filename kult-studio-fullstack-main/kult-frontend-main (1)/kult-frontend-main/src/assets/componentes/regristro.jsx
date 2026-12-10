@@ -7,8 +7,7 @@ export default function Registro() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch("https://kult-studio-fullstack-production.up.railway.app/api/
-usuarios", {
+      const res = await fetch("https://kult-studio-fullstack-production.up.railway.app/api/usuarios", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(usuario),

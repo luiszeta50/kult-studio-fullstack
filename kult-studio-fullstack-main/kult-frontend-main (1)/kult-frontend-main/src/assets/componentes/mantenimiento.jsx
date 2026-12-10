@@ -16,10 +16,8 @@ export default function Mantenimiento() {
   const cargarDatos = useCallback(async () => {
     try {
       const [resProd, resCat] = await Promise.all([
-        fetch("https://kult-studio-fullstack-production.up.railway.app/api/
-productos"),
-        fetch("https://kult-studio-fullstack-production.up.railway.app/api/
-categorias"),
+        fetch("https://kult-studio-fullstack-production.up.railway.app/api/productos"),
+        fetch("https://kult-studio-fullstack-production.up.railway.app/api/categorias"),
       ]);
       if (resProd.ok) setProductos(await resProd.json());
       if (resCat.ok) setCategorias(await resCat.json());
@@ -31,10 +29,8 @@ categorias"),
   useEffect(() => {
     let activo = true;
     Promise.all([
-      fetch("https://kult-studio-fullstack-production.up.railway.app/api/
-productos"),
-      fetch("https://kult-studio-fullstack-production.up.railway.app/api/
-categorias"),
+      fetch("https://kult-studio-fullstack-production.up.railway.app/api/productos"),
+      fetch("https://kult-studio-fullstack-production.up.railway.app/api/categorias"),
     ])
       .then(async ([resProd, resCat]) => {
         if (!activo) return;
@@ -63,8 +59,7 @@ categorias"),
 
     const url = editandoId
       ? `https://kult-studio-fullstack-production.up.railway.app/api/productos/${editandoId}`
-      : "https://kult-studio-fullstack-production.up.railway.app/api/
-productos";
+      : "https://kult-studio-fullstack-production.up.railway.app/api/productos";
     const metodo = editandoId ? "PUT" : "POST";
 
     try {
