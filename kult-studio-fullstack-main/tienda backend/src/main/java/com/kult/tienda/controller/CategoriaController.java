@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/categorias")
-@CrossOrigin(origins = "http://localhost:5173") // Usa 3000 si usas Create React App, 5173 si usas Vite
+@CrossOrigin(origins = "*") // Usa 3000 si usas Create React App, 5173 si usas Vite
 public class CategoriaController {
 
     private final CategoriaService categoriaService;
