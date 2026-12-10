@@ -18,7 +18,7 @@ RUN echo 'server {' > /etc/nginx/conf.d/default.conf && \
     echo '  }' >> /etc/nginx/conf.d/default.conf && \
     echo "  location /api/ {" >> /etc/nginx/conf.d/default.conf && \
     echo "    set \$backend_url https://${BACKEND_HOST};" >> /etc/nginx/conf.d/default.conf && \
-    echo '    proxy_pass $backend_url;' >> /etc/nginx/conf.d/default.conf && \
+    echo '    proxy_pass $backend_url$request_uri;' >> /etc/nginx/conf.d/default.conf && \
     echo '    proxy_ssl_server_name on;' >> /etc/nginx/conf.d/default.conf && \
     echo "    proxy_set_header Host ${BACKEND_HOST};" >> /etc/nginx/conf.d/default.conf && \
     echo '    proxy_set_header X-Real-IP $remote_addr;' >> /etc/nginx/conf.d/default.conf && \
